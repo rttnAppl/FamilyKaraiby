@@ -1,0 +1,2196 @@
+/* ==========================================================================
+   BIAŁE ŻAGLE NAD TURKUSEM — V2 Editorial Luxury Yacht Expedition Monograph
+   Inspired by Pelorus Yachting, Belmond & The Moorings Crewed Yachts
+   ========================================================================== */
+
+:root {
+  --ocean-950: #04111d;
+  --ocean-900: #081c2e;
+  --ocean-850: #0c2740;
+  --ocean-800: #123554;
+  --ivory-50: #fcfaf6;
+  --ivory-100: #f5f0e6;
+  --ivory-200: #e8dfd0;
+  --ivory-300: #d6c8b0;
+
+  --ink-950: #091724;
+  --ink-700: #2e4254;
+  --ink-500: #5c7082;
+  --white: #ffffff;
+
+  /* Expedition South (Windward: Volcanic Emerald & Warm Terracotta Spice) */
+  --south: #0d7a6b;
+  --south-bright: #2dd4bf;
+  --south-soft: #e6f5f2;
+  --south-warm: #d46a38;
+
+  /* Expedition North (Leeward & BVI: Lagoon Azure & Champagne Brass) */
+  --north: #0c669e;
+  --north-bright: #38bdf8;
+  --north-soft: #e7f3fb;
+
+  --brass: #c89646;
+  --brass-bright: #f2cd88;
+  --brass-soft: #f7eedc;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 36px;
+
+  --shadow-soft: 0 10px 30px rgba(8, 28, 46, 0.06);
+  --shadow-card: 0 20px 48px rgba(8, 28, 46, 0.11);
+  --shadow-deep: 0 30px 70px rgba(4, 17, 29, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-950);
+  background: var(--ivory-50);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1300px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.container-narrow {
+  width: min(880px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Editorial Typography & Chapter Framing
+   ========================================================================== */
+.chapter-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 14px;
+}
+
+.chapter-marker::before,
+.chapter-marker::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.display-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+
+.display-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brass);
+}
+
+.editorial-prose {
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--ink-700);
+}
+
+.editorial-prose p {
+  margin: 0 0 18px;
+}
+
+.editorial-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-right: 12px;
+  padding-top: 4px;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.pull-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.32;
+  color: var(--ink-950);
+  margin: 36px 0;
+  padding: 6px 0 6px 26px;
+  border-left: 2.5px solid var(--brass);
+}
+
+.section-dark .pull-quote {
+  color: var(--ivory-50);
+}
+
+/* ==========================================================================
+   Sticky Top Bar
+   ========================================================================== */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(4, 17, 29, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.nav-inner {
+  width: min(1360px, calc(100% - 40px));
+  margin: 0 auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+}
+
+.brand-compass {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass);
+  display: grid;
+  place-items: center;
+  color: var(--brass-bright);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: rgba(200, 150, 70, 0.14);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: block;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nav-chapters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-chapters a {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 8px 13px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.nav-chapters a:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.nav-chapters a.nav-highlight {
+  background: var(--brass);
+  color: var(--ocean-950);
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.nav-chapters a.nav-highlight:hover {
+  background: var(--brass-bright);
+}
+
+/* ==========================================================================
+   Prologue Hero
+   ========================================================================== */
+.prologue-hero {
+  position: relative;
+  min-height: 96vh;
+  padding: 140px 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--white);
+  background: var(--ocean-950);
+  overflow: hidden;
+}
+
+.prologue-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.prologue-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.prologue-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 17, 29, 0.45) 0%, rgba(4, 17, 29, 0.12) 38%, rgba(4, 17, 29, 0.85) 82%, rgba(4, 17, 29, 0.98) 100%),
+    linear-gradient(90deg, rgba(4, 17, 29, 0.82) 0%, rgba(4, 17, 29, 0.25) 65%, rgba(4, 17, 29, 0.15) 100%);
+}
+
+.prologue-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.prologue-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  display: block;
+  margin-bottom: 18px;
+}
+
+.prologue-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.8vw, 5.1rem);
+  font-weight: 500;
+  line-height: 1.03;
+  max-width: 920px;
+  margin: 0 0 22px;
+}
+
+.prologue-hero h1 em {
+  font-style: italic;
+  color: var(--brass-bright);
+}
+
+.prologue-lead {
+  font-size: clamp(1.06rem, 1.45vw, 1.26rem);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 740px;
+  margin: 0 0 38px;
+  line-height: 1.72;
+}
+
+.prologue-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.path-invitation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 28, 46, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.path-invitation:hover {
+  transform: translateY(-3px);
+  border-color: var(--brass-bright);
+}
+
+.path-inv-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.path-south .path-inv-label { color: var(--south-bright); }
+.path-north .path-inv-label { color: var(--north-bright); }
+
+.path-invitation h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.path-invitation p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.path-arrow {
+  font-size: 1.35rem;
+  color: var(--brass-bright);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Chapter Section Containers
+   ========================================================================== */
+.chapter {
+  padding: 104px 0;
+}
+
+.chapter-sand {
+  background: var(--ivory-100);
+  border-top: 1px solid var(--ivory-200);
+  border-bottom: 1px solid var(--ivory-200);
+}
+
+.section-dark {
+  background: var(--ocean-950);
+  color: var(--white);
+}
+
+.section-dark .editorial-prose {
+  color: rgba(255, 255, 255, 0.80);
+}
+
+.chapter-intro {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 56px;
+}
+
+/* ==========================================================================
+   CHAPTER I: 24 Hours Aboard & Pelorus Dual-Track Family Rhythm
+   ========================================================================== */
+.day-aboard-stage {
+  margin-top: 48px;
+  background: var(--ocean-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.sun-timeline-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: rgba(4, 17, 29, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.sun-slot-btn {
+  appearance: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 18px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+}
+
+.sun-slot-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+}
+
+.sun-slot-btn.active {
+  background: rgba(200, 150, 70, 0.12);
+  color: var(--white);
+  border-bottom-color: var(--brass-bright);
+}
+
+.sun-time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--brass-bright);
+  margin-bottom: 3px;
+}
+
+.sun-name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.day-stage-content {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  min-height: 450px;
+}
+
+.day-stage-photo {
+  position: relative;
+  min-height: 360px;
+}
+
+.day-stage-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day-stage-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(4, 17, 29, 0.80);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brass-bright);
+}
+
+.day-stage-story {
+  padding: 38px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.day-stage-story h3 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.day-narrative {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.72;
+  margin: 0 0 24px;
+}
+
+.shadow-itinerary-duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.shadow-track {
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.shadow-track span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.shadow-track.kids span { color: var(--south-bright); }
+.shadow-track.parents span { color: var(--brass-bright); }
+
+.shadow-track p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 3 Crew Formulas Visualized */
+.crew-styles-trio {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.crew-style-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.crew-style-card.featured {
+  border: 2px solid var(--brass);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.crew-tier-tag {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.crew-style-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  margin: 0 0 10px;
+  line-height: 1.18;
+}
+
+.crew-style-card p {
+  font-size: 0.91rem;
+  color: var(--ink-700);
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.parent-time-meter {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--ivory-200);
+}
+
+.ptm-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.ptm-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ivory-200);
+  display: flex;
+  overflow: hidden;
+}
+
+.ptm-relax {
+  background: linear-gradient(90deg, var(--south), var(--south-bright));
+  height: 100%;
+}
+
+.ptm-duties {
+  background: var(--ink-500);
+  height: 100%;
+}
+
+/* ==========================================================================
+   CHAPTER II: Deep Visual Explorer of ALL 6 Expedition Architectures
+   ========================================================================== */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 34px;
+}
+
+.gate-column {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.gate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ivory-200);
+}
+
+.gate-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.gate-code {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gate-south .gate-code { background: var(--south-soft); color: var(--south); }
+.gate-north .gate-code { background: var(--north-soft); color: var(--north); }
+
+.scenario-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scenario-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--ivory-50);
+  border: 1.5px solid var(--ivory-200);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+}
+
+.scenario-btn:hover {
+  border-color: var(--ink-500);
+  background: var(--white);
+}
+
+.scenario-btn.active-south {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-color: var(--south-bright);
+  box-shadow: 0 10px 24px rgba(13, 122, 107, 0.20);
+}
+
+.scenario-btn.active-north {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-color: var(--north-bright);
+  box-shadow: 0 10px 24px rgba(12, 102, 158, 0.20);
+}
+
+.sc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sc-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.active-south .sc-code { color: var(--south-bright); }
+.active-north .sc-code { color: var(--north-bright); }
+
+.sc-metrics {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  opacity: 0.85;
+}
+
+.sc-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 3px;
+}
+
+.sc-sub {
+  display: block;
+  font-size: 0.82rem;
+  opacity: 0.82;
+  line-height: 1.45;
+}
+
+/* Visual Wave & Sailing Hours Profile Canvas */
+.telemetry-visualizer {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  box-shadow: var(--shadow-deep);
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.wave-profile-box h4 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  margin: 0 0 4px;
+}
+
+.wave-profile-sub {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0 0 16px;
+}
+
+.profile-svg-wrap {
+  background: rgba(4, 17, 29, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.profile-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scenario-verdict-strip {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--brass-bright);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.radar-box {
+  background: rgba(4, 17, 29, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  text-align: center;
+}
+
+.radar-box h5 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 0 0 4px;
+}
+
+.radar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 10px;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   CHAPTERS III & IV: Immersive Photographic Map & Story Studios
+   ========================================================================== */
+.expedition-story-lead {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.story-atmosphere-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-dark .story-atmosphere-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.atmo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.atmo-stat span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  opacity: 0.68;
+}
+
+.atmo-stat strong {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+/* Interactive Voyage Explorer (Map + Photographic Chapter Reader) */
+.voyage-explorer {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-deep);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.explorer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.explorer-toolbar h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  margin: 0;
+}
+
+.variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(4, 17, 29, 0.72);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.var-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.var-pill.active-south {
+  background: var(--south);
+  color: var(--white);
+}
+
+.var-pill.active-north {
+  background: var(--north);
+  color: var(--white);
+}
+
+.explorer-main {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.chart-frame {
+  background: radial-gradient(circle at 38% 28%, #103b5c 0%, #072036 64%, #041423 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 580px;
+}
+
+.nautical-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  display: block;
+  user-select: none;
+}
+
+.wp-pin {
+  cursor: pointer;
+}
+
+.chart-footer-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(4, 17, 29, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+}
+
+/* Photographic Chapter Card on Right Side of Map */
+.chapter-reader {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-photo-wrap {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+}
+
+.reader-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.reader-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4,17,29,0.15) 0%, rgba(4,17,29,0.86) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 22px;
+}
+
+.reader-day-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brass-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reader-stop-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 3px 0 0;
+  color: var(--white);
+}
+
+.reader-body {
+  padding: 20px 22px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.stop-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.stop-step-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stop-step-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stop-step-btn.active-s {
+  background: var(--south-bright);
+  border-color: var(--south-bright);
+  color: var(--ocean-950);
+  font-weight: 700;
+}
+
+.stop-step-btn.active-n {
+  background: var(--north-bright);
+  border-color: var(--north-bright);
+  color: var(--ocean-950);
+  font-weight: 700;
+}
+
+.nautical-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.n-cell {
+  background: rgba(4, 17, 29, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+.n-cell span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.n-cell strong {
+  font-size: 0.85rem;
+  color: var(--white);
+}
+
+.reader-story-text {
+  font-size: 0.91rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 14px;
+}
+
+.dual-perspective {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dp-box {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+}
+
+.dp-kids {
+  background: rgba(45, 212, 191, 0.12);
+  border-left: 2.5px solid var(--south-bright);
+}
+
+.dp-parents {
+  background: rgba(242, 205, 136, 0.12);
+  border-left: 2.5px solid var(--brass-bright);
+}
+
+.dp-skipper {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.79rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 16px;
+}
+
+.reader-nav {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.reader-nav button {
+  flex: 1;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reader-nav button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Honest Captain Balance Box below each Chapter */
+.honest-ledger {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.ledger-col {
+  background: var(--white);
+  color: var(--ink-950);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-dark .ledger-col {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.ledger-col h4 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 12px;
+}
+
+.ledger-col ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+.ledger-col li {
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   CHAPTER V: Interactive 50ft Catamaran Deck Blueprint & Curated Packages
+   ========================================================================== */
+.blueprint-studio {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-deep);
+  margin-bottom: 56px;
+}
+
+.hull-selector-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hull-tab {
+  appearance: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+}
+
+.hull-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hull-tab.active {
+  background: rgba(200, 150, 70, 0.18);
+  border-color: var(--brass-bright);
+  color: var(--white);
+}
+
+.hull-tab span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 3px;
+}
+
+.hull-tab strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+}
+
+.hull-tab small {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.blueprint-body {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.deck-svg-box {
+  background: radial-gradient(circle at 50% 50%, #103554 0%, #061a2c 100%);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.deck-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.deck-zone-hotspot {
+  cursor: pointer;
+}
+
+.deck-inspector {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+}
+
+.deck-inspector h4 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin: 4px 0 10px;
+}
+
+.hull-verdict-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hv-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--brass-bright);
+}
+
+.zone-spotlight {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-sm);
+  background: rgba(45, 212, 191, 0.11);
+  border-left: 3px solid var(--south-bright);
+}
+
+.zone-spotlight strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--south-bright);
+  margin-bottom: 4px;
+}
+
+.zone-spotlight p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 3 Curated Broker Packages + Custom Calculator */
+.packages-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.pkg-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.pkg-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  margin: 6px 0 8px;
+}
+
+.pkg-price {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--ocean-900);
+  margin: 10px 0 4px;
+}
+
+.pkg-per {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--south);
+  margin-bottom: 14px;
+}
+
+.pkg-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  flex: 1;
+}
+
+.pkg-load-btn {
+  appearance: none;
+  border: 1.5px solid var(--ocean-900);
+  background: transparent;
+  color: var(--ocean-900);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pkg-load-btn:hover {
+  background: var(--ocean-900);
+  color: var(--white);
+}
+
+/* Interactive Configurator */
+.concierge-calc {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 56px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.c-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.c-field.wide {
+  grid-column: 1 / -1;
+}
+
+.c-field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.c-field select {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.c-field select option {
+  background: var(--ocean-900);
+}
+
+.calc-receipt {
+  background: rgba(4, 17, 29, 0.72);
+  border: 1px solid rgba(242, 205, 136, 0.30);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.receipt-total {
+  font-family: var(--font-serif);
+  font-size: 2.7rem;
+  font-weight: 700;
+  color: var(--brass-bright);
+  line-height: 1.08;
+  margin: 4px 0;
+}
+
+.receipt-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--south-bright);
+  margin-bottom: 16px;
+}
+
+.receipt-lines {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.receipt-lines li {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.receipt-lines strong {
+  font-family: var(--font-mono);
+  color: var(--white);
+}
+
+/* Concierge Season, Flights & Family Safety Strip */
+.concierge-duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.concierge-panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.concierge-panel h4 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin: 0 0 14px;
+}
+
+.season-bar-visual {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin: 16px 0 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.s-month {
+  padding: 10px 2px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.s-ideal { background: #d1fae5; color: #065f46; }
+.s-sweet { background: #fef3c7; color: #92400e; }
+.s-windy { background: #e0f2fe; color: #075985; }
+.s-storm { background: #fee2e2; color: #991b1b; opacity: 0.72; }
+
+.safety-editorial-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  border: 1px solid var(--ivory-200);
+  border-left: 4px solid var(--brass);
+  box-shadow: var(--shadow-soft);
+}
+
+.safety-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.safety-columns h5 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+
+.safety-columns p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+}
+
+/* Epilogue Footer */
+.epilogue-footer {
+  background: var(--ocean-950);
+  color: var(--white);
+  padding: 88px 0 48px;
+  text-align: center;
+}
+
+.epilogue-footer h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  max-width: 780px;
+  margin: 0 auto 18px;
+  line-height: 1.15;
+}
+
+.epilogue-footer p {
+  max-width: 660px;
+  margin: 0 auto 32px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.epilogue-docs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.ep-btn {
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.18s ease;
+}
+
+.ep-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ep-btn.gold {
+  background: var(--brass);
+  color: var(--ocean-950);
+}
+
+.ep-btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+}
+
+.footer-credits {
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* ==========================================================================
+   BOUTIQUE DESTINATION ATLAS — 18 Island Deep-Dive Folios (9 South + 9 North)
+   ========================================================================== */
+.atlas-subchapter {
+  margin-top: 72px;
+  padding-top: 64px;
+  border-top: 1px solid var(--ivory-300);
+}
+
+.section-dark .atlas-subchapter {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.atlas-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.atlas-header-row h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
+  line-height: 1.1;
+  margin: 4px 0 8px;
+}
+
+.atlas-header-row p {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.98rem;
+  opacity: 0.85;
+}
+
+.island-jump-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-dark .island-jump-strip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.island-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  background: var(--ivory-100);
+  color: var(--ink-950);
+  border: 1px solid var(--ivory-200);
+  transition: all 0.18s ease;
+}
+
+.island-jump-pill:hover {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-color: var(--ocean-900);
+}
+
+.section-dark .island-jump-pill {
+  background: rgba(4, 17, 29, 0.65);
+  color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.section-dark .island-jump-pill:hover {
+  background: var(--north-bright);
+  color: var(--ocean-950);
+  border-color: var(--north-bright);
+}
+
+.island-jump-pill span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* Tag Filter Bar for Serious Sailors */
+.atlas-lens-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.lens-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin-right: 6px;
+}
+
+.lens-btn {
+  appearance: none;
+  border: 1.5px solid var(--ivory-300);
+  background: transparent;
+  color: inherit;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.section-dark .lens-btn {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.lens-btn.active {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--ocean-950);
+}
+
+/* Individual Island Monograph Folio */
+.folios-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.island-folio {
+  background: var(--white);
+  color: var(--ink-950);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--ivory-200);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 92px;
+}
+
+.section-dark .island-folio {
+  background: var(--ocean-900);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: var(--shadow-deep);
+}
+
+.folio-hero-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  align-items: stretch;
+}
+
+.island-folio:nth-child(even) .folio-hero-row {
+  grid-template-columns: 1.15fr 0.95fr;
+}
+
+.island-folio:nth-child(even) .folio-media {
+  order: 2;
+}
+
+.folio-media {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+}
+
+.folio-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.island-folio:hover .folio-media img {
+  transform: scale(1.03);
+}
+
+.folio-num-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(4, 17, 29, 0.84);
+  backdrop-filter: blur(8px);
+  color: var(--brass-bright);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(242, 205, 136, 0.35);
+}
+
+.folio-gps-tag {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  right: 18px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(4, 17, 29, 0.84);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.folio-intro-col {
+  padding: 32px 36px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.folio-sovereignty {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  font-weight: 700;
+}
+
+.section-dark .folio-sovereignty {
+  color: var(--brass-bright);
+}
+
+.folio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.f-tag {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ivory-100);
+  color: var(--ink-700);
+  border: 1px solid var(--ivory-200);
+}
+
+.section-dark .f-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.folio-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.35rem);
+  line-height: 1.12;
+  margin: 0 0 4px;
+}
+
+.folio-epithet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.14rem;
+  color: var(--south);
+  margin: 0 0 14px;
+}
+
+.section-dark .folio-epithet {
+  color: var(--north-bright);
+}
+
+.folio-spirit {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-700);
+  margin: 0 0 18px;
+}
+
+.section-dark .folio-spirit {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.folio-pilot-specs {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--ivory-50);
+  border: 1px solid var(--ivory-200);
+}
+
+.section-dark .folio-pilot-specs {
+  background: rgba(4, 17, 29, 0.65);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.fp-cell span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.66;
+}
+
+.fp-cell strong {
+  font-size: 0.83rem;
+  line-height: 1.3;
+  display: block;
+}
+
+/* Skipper Seamanship Vademecum Strip (IALA-B, VHF 68, Eyeball Nav, Regattas) */
+.seamanship-vademecum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.vademecum-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--ocean-900);
+  color: var(--white);
+  border: 1px solid rgba(242, 205, 136, 0.28);
+}
+
+.section-dark .vademecum-card {
+  background: rgba(4, 17, 29, 0.78);
+}
+
+.vademecum-card span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+}
+
+.vademecum-card strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  line-height: 1.18;
+}
+
+.vademecum-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 4-Column Boutique Deep-Dive Grid (3 Text Columns + 1 Bespoke SVG Pilot Sketch!) */
+.folio-deep-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 26px 32px 28px;
+  background: var(--ivory-50);
+  border-top: 1px solid var(--ivory-200);
+  align-items: start;
+}
+
+.pilot-sketch-box {
+  background: radial-gradient(circle at 40% 35%, #113b5e 0%, #071e33 100%);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  color: var(--white);
+}
+
+.pilot-sketch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass-bright);
+  margin-bottom: 8px;
+}
+
+.pilot-sketch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: rgba(4, 17, 29, 0.45);
+}
+
+.pilot-sketch-note {
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.4;
+}
+
+.section-dark .folio-deep-grid {
+  background: rgba(4, 17, 29, 0.45);
+  border-top-color: rgba(255, 255, 255, 0.10);
+}
+
+.deep-col h5 {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+  color: var(--ocean-800);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-dark .deep-col h5 {
+  color: var(--brass-bright);
+}
+
+.deep-col p,
+.deep-col ul {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.64;
+  color: var(--ink-700);
+}
+
+.section-dark .deep-col p,
+.section-dark .deep-col ul {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.deep-col ul {
+  padding-left: 17px;
+}
+
+.deep-col li {
+  margin-bottom: 6px;
+}
+
+.deep-col li strong {
+  color: var(--ink-950);
+}
+
+.section-dark .deep-col li strong {
+  color: var(--white);
+}
+
+/* Insider Skipper Crowd-Escape Strip */
+.folio-insider-bar {
+  padding: 16px 36px;
+  background: linear-gradient(90deg, rgba(200, 150, 70, 0.16) 0%, rgba(200, 150, 70, 0.05) 100%);
+  border-top: 1px solid rgba(200, 150, 70, 0.35);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.insider-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: var(--ocean-950);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .day-stage-content,
+  .telemetry-visualizer,
+  .expedition-story-lead,
+  .explorer-main,
+  .blueprint-body,
+  .concierge-calc,
+  .folio-hero-row,
+  .island-folio:nth-child(even) .folio-hero-row,
+  .folio-deep-grid {
+    grid-template-columns: 1fr;
+  }
+  .island-folio:nth-child(even) .folio-media {
+    order: 0;
+  }
+  .crew-styles-trio,
+  .packages-trio,
+  .safety-columns,
+  .seamanship-vademecum {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 840px) {
+  .nav-chapters {
+    display: none;
+  }
+  .prologue-paths,
+  .scenarios-grid,
+  .honest-ledger,
+  .concierge-duel,
+  .hull-selector-bar,
+  .shadow-itinerary-duel,
+  .dual-perspective,
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .sun-timeline-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
