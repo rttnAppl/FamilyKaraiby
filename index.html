@@ -2,887 +2,388 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Białe Żagle nad Turkusem — Rodzinne Ekspedycje Luksusowym Katamaranem po Karaibach</title>
-  <meta name="description" content="Narracyjny i wizualny przewodnik ekspedycyjny porównujący dwa wielkie szlaki rodzinnego rejsu luksusowym katamaranem: Martynika → Grenadyny → Grenada kontra St. Martin → Brytyjskie Wyspy Dziewicze (BVI)." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Karaiby 2027 — rejs katamaranem dla 10–12 osób</title>
+  <meta name="description" content="Plan rejsu luksusowym katamaranem po Karaibach na sezon 2027: Martynika → Grenadyny → Grenada oraz St. Barths → Brytyjskie Wyspy Dziewicze. Dwie wersje: z dziećmi (5 i 8 lat) i tylko dla dorosłych." />
+  <meta name="theme-color" content="#fbfbfd" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a8f7f'/%3E%3Cstop offset='1' stop-color='%230071e3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 12 L32 46 L14 46 Z' fill='%23fff'/%3E%3Cpath d='M35 18 L50 46 L35 46 Z' fill='%23fff' opacity='.75'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23081c2e' stroke='%23c89646' stroke-width='3'/%3E%3Cpolygon points='32,10 38,28 32,24 26,28' fill='%23f2cd88'/%3E%3Cpolygon points='32,54 36,36 32,40 28,36' fill='%2338bdf8'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
-<body>
+<body data-mode="kids">
 
-  <!-- ====================================================================
-       STICKY EDITORIAL CHAPTER BAR
-       ==================================================================== -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a href="#prolog" class="brand">
-        <div class="brand-compass">✦</div>
-        <div>
-          <span class="brand-name">Białe Żagle nad Turkusem</span>
-          <span class="brand-sub">Private Family Catamaran Expeditions</span>
-        </div>
-      </a>
-      <nav class="nav-chapters" aria-label="Rozdziały przewodnika">
-        <a href="#dzien-na-pokladzie">I. Dzień na Jachcie</a>
-        <a href="#szesc-scenariuszy">II. 6 Wariantów Tras</a>
-        <a href="#akt-poludniowy">III. Południe &amp; 9 Wysp</a>
-        <a href="#akt-polnocny">IV. Północ &amp; 9 Wysp BVI</a>
-        <a href="#architektura-jachtu" class="nav-highlight">V. Katamaran &amp; Pakiety</a>
+  <!-- ================================================================ NAV -->
+  <header class="nav">
+    <div class="wrap-wide nav-inner">
+      <a href="#top" class="brand"><span class="brand-mark">⛵</span><span class="brand-text">Karaiby 2027</span></a>
+      <nav class="nav-links" aria-label="Sekcje">
+        <a href="#werdykt">Werdykt</a>
+        <a href="#jacht">Jacht</a>
+        <a href="#trasy">Trasy</a>
+        <a href="#wyspy">Wyspy</a>
+        <a href="#sekrety">Sekrety</a>
+        <a href="#kiedy">Kiedy</a>
+        <a href="#logistyka">Logistyka</a>
+        <a href="#budzet">Budżet</a>
+        <a href="#poprawki">Poprawki</a>
       </nav>
+      <div class="seg" data-mode-seg role="group" aria-label="Skład załogi">
+        <button type="button" data-mode="kids" aria-pressed="true">Z dziećmi</button>
+        <button type="button" data-mode="adults" aria-pressed="false">Dorośli</button>
+      </div>
+      <button class="nav-burger" type="button" aria-label="Menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <!-- ====================================================================
-       PROLOGUE: FULL-BLEED CINEMATIC OPENING
-       ==================================================================== -->
-  <section class="prologue-hero" id="prolog">
-    <div class="prologue-bg">
-      <img src="assets/hero-catamaran.jpg" alt="Pięćdziesięciostopowy luksusowy katamaran rodzinny pod pełnymi żaglami na Karaibach w złotym świetle popołudnia" />
-      <div class="prologue-veil"></div>
+  <!-- ================================================================ HERO -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="assets/hero-catamaran.jpg" alt="Katamaran pod pełnymi żaglami na Karaibach" fetchpriority="high" />
     </div>
+    <div class="wrap hero-content">
+      <div class="hero-eyebrow">Rejs katamaranem · sezon 2027</div>
+      <h1>Karaiby.<br />Po naszemu.</h1>
+      <p class="hero-sub" id="hero-crew">9 dorosłych, dwoje dzieci (5 i 8 lat), skipper i jeden katamaran.</p>
+      <div class="hero-actions">
+        <div class="seg seg--dark seg--lg" data-mode-seg role="group" aria-label="Wersja planu">
+          <button type="button" data-mode="kids" aria-pressed="true">Z dziećmi · 12 osób</button>
+          <button type="button" data-mode="adults" aria-pressed="false">Bez dzieci · 10 osób</button>
+        </div>
+        <a class="btn btn--ghost link-arrow" href="#werdykt">Co bym wybrał</a>
+      </div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+  </section>
 
-    <div class="container prologue-inner">
-      <span class="prologue-kicker">Monografia Wyprawy Rodzinnej · Klasa 45 – 52 Stóp</span>
-      <h1>Kiedy Twój hotel nie stoi na brzegu — <em>lecz płynie razem z wiatrem</em></h1>
-      <p class="prologue-lead">
-        Z Europy prowadzą na Karaiby dwie wielkie, jedno-przesiadkowe bramy: <strong>francuska Martynika</strong> oraz
-        <strong>francusko-holenderskie St. Martin</strong>. Choć dzieli je zaledwie czterysta mil morskich tego samego pasatu,
-        otwierają przed rodziną dwie zupełnie różne opowieści. Zanurz się w obu, zanim wybierzecie kierunek swojego kompasu.
-      </p>
-
-      <div class="prologue-paths">
-        <a href="#akt-poludniowy" class="path-invitation path-south">
-          <div>
-            <span class="path-inv-label">Akt Południowy · Wyspy Zawietrzne</span>
-            <h2>Z Martyniki przez Grenadyny na Grenadę</h2>
-            <p>Dzika przygoda pod ścianą wulkanów, cztery kultury, bezludna rafa żółwi Tobago Cays i Wyspa Przypraw</p>
-          </div>
-          <span class="path-arrow">↓</span>
-        </a>
-
-        <a href="#akt-polnocny" class="path-invitation path-north">
-          <div>
-            <span class="path-inv-label">Akt Północny · Wyspy Podwietrzne &amp; BVI</span>
-            <h2>Ze St. Martin na Brytyjskie Wyspy Dziewicze</h2>
-            <p>Gładka jak lustro laguna Kanału Drake’a, pirackie groty, granitowa katedra The Baths i atol różowych flamingów</p>
-          </div>
-          <span class="path-arrow">↓</span>
-        </a>
+  <!-- ================================================================ VERDICT -->
+  <section class="section section--alt" id="werdykt">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Werdykt</span>
+        <h2 class="headline">Dwie trasy. Każda dla innej ekipy.</h2>
+        <p class="lede">Gdybym sam miał zabrać was na Karaiby, wybrałbym tak. Przełącz <strong>Z dziećmi / Dorośli</strong> u góry, a rekomendacja się zmieni.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile tile--media reveal">
+          <img src="assets/st-lucia-pitons.jpg" alt="Pitony na St. Lucii" loading="lazy" />
+          <div class="tile-body" id="verdict-south"></div>
+        </article>
+        <article class="tile tile--media reveal">
+          <img src="assets/bvi-the-baths.jpg" alt="The Baths na Virgin Gordzie" loading="lazy" />
+          <div class="tile-body" id="verdict-north"></div>
+        </article>
+      </div>
+      <div class="verdict-banner reveal">
+        <div class="verdict-icon">🧭</div>
+        <div id="verdict-banner-text"></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       CHAPTER I: 24 HOURS ABOARD YOUR FLOATING SANCTUARY
-       ==================================================================== -->
-  <section class="chapter" id="dzien-na-pokladzie">
-    <div class="container-narrow">
-      <div style="text-align:center; margin-bottom:32px;">
-        <span class="chapter-marker">Rozdział I · Filozofia Pływającej Rezydencji</span>
-        <h2 class="display-title">Zanim spojrzysz na mapę — poczuj, jak płynie <em>jeden dzień</em> na katamaranie</h2>
+  <!-- ================================================================ YACHT -->
+  <section class="section section--alt" id="jacht" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Jacht i załoga</span>
+        <h2 class="headline">12 osób to inna łódź.</h2>
+        <p class="lede">Stary plan zakładał rodzinę 4–5 osób na jachcie 45 ft. Was jest ponad dwa razy więcej. Potrzebujecie <strong>6 kabin dla gości i osobnych koi dla załogi</strong>, a do tego drugiego pontonu.</p>
       </div>
+      <div class="options" id="boat-options"></div>
 
-      <div class="editorial-prose">
-        <p class="dropcap">
-          Największym błędem przy planowaniu pierwszego karaibskiego czarteru jest patrzenie na katamaran wyłącznie jak na łódź
-          przewożącą rodzinę z punktu A do punktu B. W rzeczywistości nowoczesny, pięćdziesięciostopowy katamaran z własną
-          odsalarką wody morskiej, klimatyzacją i opuszczanym do wody tarasem kąpielowym jest <strong>prywatnym butikowym sanktuarium</strong>,
-          które uwalnia Was od wszystkiego, co męczy w lądowych kurortach.
-        </p>
-        <p>
-          Nie pakujecie walizek przy zmianie wyspy. Nie polujecie o świcie na leżaki przy basenie. Zamiast tego budzicie się
-          w cichej lagunie, do której nie prowadzi żadna droga lądowa — a kluczem do szczęścia całej załogi jest to, co najlepsi
-          światowi projektanci ekspedycji jachtowych (<em>Pelorus Yachting</em>) nazywają <strong>równoległym scenariuszem dnia</strong>.
-        </p>
-      </div>
-
-      <blockquote class="pull-quote">
-        „Dobrze zaprojektowany rejs rodzinny nie zmusza ośmiolatka do ciszy dorosłych ani rodziców do życia w hałasie aquaparku —
-        ta sama turkusowa zatoka daje każdemu pokoleniu jego własny kawałek raju.”
-      </blockquote>
-    </div>
-
-    <div class="container">
-      <!-- Interactive 24h Sun-Arc Stage -->
-      <div class="day-aboard-stage">
-        <div class="sun-timeline-bar" id="sun-timeline-bar" role="tablist" aria-label="Pory dnia na katamaranie"></div>
-
-        <div class="day-stage-content">
-          <div class="day-stage-photo">
-            <img id="day-photo" src="assets/martinique-sainte-anne.jpg" alt="Poranek na kotwicy" />
-            <span class="day-stage-caption" id="day-caption"></span>
-          </div>
-
-          <div class="day-stage-story">
-            <h3 id="day-title"></h3>
-            <p class="day-narrative" id="day-narrative"></p>
-
-            <div class="shadow-itinerary-duel">
-              <div class="shadow-track kids">
-                <span>Świat Dzieci &amp; Nastolatków</span>
-                <p id="day-kids"></p>
-              </div>
-              <div class="shadow-track parents">
-                <span>Świat Rodziców</span>
-                <p id="day-parents"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Ways to Experience It (Visualizing Crew Options) -->
-      <div class="crew-styles-trio">
-        <article class="crew-style-card">
-          <span class="crew-tier-tag">Formuła 01 · Czysta Żeglarska Duma</span>
-          <h4>Kapitan-Rodzic (Bareboat)</h4>
-          <p>
-            Prowadzisz katamaran osobiście (z polskim Jachtowym Sternikiem Morskim lub RYA Day Skipper + SRC), a dzieci uczą się
-            rzucać cumy, czytać głębokości na rafie i wiązać węzły. Najprostsza i najbardziej bezstresowa nawigacyjnie na wodach BVI;
-            na szlaku z Martyniki na Grenadę wymaga wprawy w otwartych kanałach i odprawach celnych.
-          </p>
-          <div class="parent-time-meter">
-            <div class="ptm-label"><span>Twój dzień jako rodzica:</span><span>60% zabawa · 40% wachta i kotwica</span></div>
-            <div class="ptm-bar"><div class="ptm-relax" style="width:60%"></div><div class="ptm-duties" style="width:40%"></div></div>
-          </div>
-        </article>
-
-        <article class="crew-style-card featured">
-          <span class="crew-tier-tag">Formuła 02 · Wybór 70% Rodzin</span>
-          <h4>Prywatny Skipper &amp; Szef Kuchni</h4>
-          <p>
-            Wynajmujesz katamaran z niezależnymi kabinami dziobowymi dla dwuosobowej załogi. Lokalny kapitan bierze pełną
-            odpowiedzialność za wejścia w rafy, nocne trzymanie kotwicy i wizyty w urzędach celnych, a kucharz podaje świeże
-            śniadania, owoce po kąpieli i grillowane ryby — rodzice odzyskują cały czas dla siebie i dzieci.
-          </p>
-          <div class="parent-time-meter">
-            <div class="ptm-label"><span>Twój dzień jako rodzica:</span><span>92% czysty relaks · 8% wspólny plan</span></div>
-            <div class="ptm-bar"><div class="ptm-relax" style="width:92%"></div><div class="ptm-duties" style="width:8%"></div></div>
-          </div>
-        </article>
-
-        <article class="crew-style-card">
-          <span class="crew-tier-tag">Formuła 03 · Standard Four Seasons na Wodzie</span>
-          <h4>All-Inclusive Crewed Yacht 5★</h4>
-          <p>
-            Właścicielski katamaran flagowy (<em>Lagoon 51/55</em> lub <em>FP Aura 51</em>) ze stałą, zgraną parą Kapitan + Szef Kuchni
-            gourmet. W cenę wliczone jest pełne wyżywienie pod gusta dzieci, open bar oraz prywatny garaż sportów wodnych:
-            podwodne skutery <strong>SeaBob</strong>, deska eFoil, wakeboard i wędki oceaniczne.
-          </p>
-          <div class="parent-time-meter">
-            <div class="ptm-label"><span>Twój dzień jako rodzica:</span><span>100% obecności z rodziną</span></div>
-            <div class="ptm-bar"><div class="ptm-relax" style="width:100%"></div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       CHAPTER II: DEEP VISUALIZATION OF ALL 6 ROUTE ARCHITECTURES
-       ==================================================================== -->
-  <section class="chapter chapter-sand" id="szesc-scenariuszy">
-    <div class="container">
-      <div class="chapter-intro">
-        <span class="chapter-marker">Rozdział II · Architektura Tras i Falowania</span>
-        <h2 class="display-title">Nie dwie, lecz <em>sześć dróg</em> przez Karaiby — zobacz ich rytm dzień po dniu</h2>
-        <p class="editorial-prose" style="font-size:1.05rem;">
-          Doświadczony broker czarterowy nigdy nie rzuca rodzinie ogólnika „Grenadyny albo BVI”. Z obu europejskich lotnisk —
-          <strong>Martyniki (FDF)</strong> oraz <strong>St. Martin (SXM)</strong> — możesz rozegrać swój urlop na trzy zupełnie różne
-          sposoby. Kliknij dowolny z sześciu scenariuszy poniżej, aby zobaczyć na wykresie <strong>ile godzin dziennie płyniecie pod żaglami,
-          ile czasu spędzacie w lagunie i jak wysoka jest fala każdego dnia</strong>.
-        </p>
-      </div>
-
-      <div class="scenarios-grid">
-        <!-- 3 Southern Options -->
-        <div class="gate-column gate-south">
-          <div class="gate-header">
-            <h3>Brama Południowa: Martynika &amp; Grenada</h3>
-            <span class="gate-code">Lot Air France → FDF</span>
-          </div>
-          <div class="scenario-cards-stack">
-            <button type="button" class="scenario-btn active-south" data-scenario="P1">
-              <div class="sc-top"><span class="sc-code">Scenariusz P1 · Flagowy One-Way</span><span class="sc-metrics">12 dni · 165 NM</span></div>
-              <span class="sc-title">Wielki Zjazd z Pasatem: Martynika → Grenadyny → Grenada</span>
-              <span class="sc-sub">100% z wiatrem na południe bez wracania pod falę. Wulkany St. Lucii, żółwie Tobago Cays i Wyspa Przypraw.</span>
-            </button>
-
-            <button type="button" class="scenario-btn" data-scenario="P2">
-              <div class="sc-top"><span class="sc-code">Scenariusz P2 · Pętla bez dopłaty One-Way</span><span class="sc-metrics">12–14 dni · 265 NM</span></div>
-              <span class="sc-title">Pętla z Martyniki: Le Marin ↔ Pitony ↔ Tobago Cays ↔ Le Marin</span>
-              <span class="sc-sub">Jeden tani bilet powrotny z Paryża i brak opłaty relokacyjnej, ale 3 dni powrotu ostrym półwiatrem pod falę.</span>
-            </button>
-
-            <button type="button" class="scenario-btn" data-scenario="P3">
-              <div class="sc-top"><span class="sc-code">Scenariusz P3 · Tydzień bez długich kanałów</span><span class="sc-metrics">8 dni · 85 NM</span></div>
-              <span class="sc-title">Esencja Południa: Bequia / St. Vincent → Tobago Cays → Grenada</span>
-              <span class="sc-sub">Gdy masz tylko tydzień: omijasz najszersze kanały północy i spędzasz 100% czasu wśród raf i żółwi południa.</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 3 Northern Options -->
-        <div class="gate-column gate-north">
-          <div class="gate-header">
-            <h3>Brama Północna: St. Martin &amp; BVI</h3>
-            <span class="gate-code">Lot KLM / AF → SXM</span>
-          </div>
-          <div class="scenario-cards-stack">
-            <button type="button" class="scenario-btn" data-scenario="N1">
-              <div class="sc-top"><span class="sc-code">Scenariusz N1 · Złoty Standard Rodzinny</span><span class="sc-metrics">9 dni · 70 NM</span></div>
-              <span class="sc-title">Smart-Hub: St. Martin + 45 min Winair → Pętla BVI z Tortoli</span>
-              <span class="sc-sub">Odbiór jachtu w sercu osłoniętego Kanału Drake’a: fala 0,4 m, przeloty po 1,5 h, zero odpraw i niski podatek.</span>
-            </button>
-
-            <button type="button" class="scenario-btn" data-scenario="N2">
-              <div class="sc-top"><span class="sc-code">Scenariusz N2 · Pełnomorski One-Way</span><span class="sc-metrics">12 dni · 175 NM</span></div>
-              <span class="sc-title">Katamaranem z SXM → St. Barths → Anguilla → 80 NM Oceanu → BVI</span>
-              <span class="sc-sub">Łączy szyk St. Barths i plaże Anguilli z 12-godzinnym zjazdem przez Anegada Passage na BVI (jacht załogowy).</span>
-            </button>
-
-            <button type="button" class="scenario-btn" data-scenario="N3">
-              <div class="sc-top"><span class="sc-code">Scenariusz N3 · Tydzień prosto z SXM</span><span class="sc-metrics">7 dni · 65 NM</span></div>
-              <span class="sc-title">Riwiera Trzech Kultur: St. Martin ↔ Tintamarre ↔ Anguilla ↔ St. Barths</span>
-              <span class="sc-sub">Start 20 min z lotniska SXM bez awionetki i bez Anegada Passage — francuska kuchnia i białe plaże Anguilli.</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Deep Visual SVG Telemetry Canvas -->
-      <div class="telemetry-visualizer">
-        <div class="wave-profile-box">
-          <h4 id="profile-title"></h4>
-          <p class="wave-profile-sub" id="profile-sub"></p>
-          <div class="profile-svg-wrap">
-            <svg id="wave-profile-svg" class="profile-svg" viewBox="0 0 680 260" role="img" aria-label="Wykres dziennego czasu żeglugi i wysokości fali"></svg>
-          </div>
-          <div class="scenario-verdict-strip" id="profile-verdict"></div>
-        </div>
-
-        <div class="radar-box">
-          <h5>Porównanie Obu Bram</h5>
-          <div class="radar-legend">
-            <span id="radar-lbl-s" style="color:#2dd4bf;">● Południe (P1)</span>
-            <span id="radar-lbl-n" style="color:#38bdf8;">● Północ (N1)</span>
-          </div>
-          <svg id="radar-svg" class="radar-svg" viewBox="0 0 320 300" role="img" aria-label="Radar sześciu parametrów trasy południowej i północnej"></svg>
-          <p style="margin:8px 0 0; font-size:0.77rem; color:rgba(255,255,255,0.65);">
-            Klikaj warianty P1–P3 oraz N1–N3 u góry, aby nałożyć ich profile na wspólny radar.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================
-       CHAPTER III: ACT SOUTH — MARTINIQUE -> GRENADINES -> GRENADA
-       ==================================================================== -->
-  <section class="chapter" id="akt-poludniowy">
-    <div class="container">
-      <div class="expedition-story-lead">
+      <div class="cabin-plan reveal">
         <div>
-          <span class="chapter-marker" style="color:var(--south);">Rozdział III · Opowieść Południa</span>
-          <h2 class="display-title">Szlak Pasatu, Wulkanów i Żółwi: <em>Z Martyniki na Grenadę</em></h2>
-          <div class="editorial-prose">
-            <p>
-              To są Karaiby, o jakich czytało się w książkach podróżniczych sprzed epoki wielkich hoteli. Zaczynasz we francuskim
-              Le Marin z pachnącą bagietką i winem w strefie Euro, by już następnego dnia ujrzeć wyrastające pionowo z oceanu,
-              ośmiusetmetrowe stożki wulkaniczne St. Lucii, a w połowie rejsu rzucić kotwicę za czteromilową barierą koralową
-              <strong>Tobago Cays</strong>, gdzie wokół Waszego katamaranu nie ma ani jednego budynku — są tylko palmy, legwany
-              i dziesiątki zielonych żółwi morskich.
-            </p>
-            <p>
-              Płynąc w układzie <strong>One-Way z północy na południe</strong>, masz naturę po swojej stronie: północno-wschodni
-              pasat wieje cały czas w pełny półwiatr i baksztag, niosąc jacht miękko w dół łańcucha wysp aż po pachnącą czekoladą
-              i gałką muszkatołową Grenadę.
-            </p>
-          </div>
+          <span class="eyebrow">Kto gdzie śpi</span>
+          <h3 class="headline-s">Lagoon 50: sześć kabin i dwie kajuty dziobowe dla załogi</h3>
+          <div id="cabin-text" class="muted"></div>
         </div>
-
-        <div class="story-atmosphere-box">
-          <span class="chapter-marker" style="margin-bottom:8px;">DNA Wyprawy Południowej</span>
-          <h3 style="font-family:var(--font-serif); font-size:1.75rem; margin:0 0 8px;">Dla kogo stworzony jest ten szlak?</h3>
-          <p style="margin:0; font-size:0.92rem; color:var(--ink-700);">
-            Dla rodzin dysponujących <strong>11–14 dniami</strong> (lub 8 dniami w wariancie P3), szczególnie z dziećmi w wieku
-            <strong>7–16 lat</strong>, które bardziej od wyprasowanych resortów pokochają prawdziwe żagle, delfiny w głębokich
-            cieśninach, kąpiel w wulkanicznym błocie i homara pieczonego na kokosowym żarze na bezludnej plaży.
-          </p>
-          <div class="atmo-grid">
-            <div class="atmo-stat"><span>Wiatr w żaglach</span><strong>18–25 w. z boku/pleców</strong></div>
-            <div class="atmo-stat"><span>Przekraczane kultury</span><strong>4 państwa po drodze</strong></div>
-            <div class="atmo-stat"><span>Tłok w zatokach</span><strong>Niski · Dziki klimat</strong></div>
-            <div class="atmo-stat"><span>Relacja ceny do dni</span><strong>O ~20% korzystniejsza</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Photographic & Cartographic Explorer: SOUTH -->
-      <div class="voyage-explorer">
-        <div class="explorer-toolbar">
-          <div>
-            <span class="eyebrow" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--south-bright); text-transform:uppercase; letter-spacing:0.12em;">Interaktywny Atlas Wyprawy Południowej</span>
-            <h3>Przełączaj 3 Warianty Szlaku i Klikaj Przystanki na Mapie</h3>
-          </div>
-          <div class="variant-pills" role="tablist" aria-label="Warianty trasy południowej">
-            <button type="button" class="var-pill active-south" data-south-var="P1">P1: One-Way Martynika → Grenada</button>
-            <button type="button" class="var-pill" data-south-var="P2">P2: Pętla z/na Martynikę</button>
-            <button type="button" class="var-pill" data-south-var="P3">P3: Zbliżenie Bequia → Grenada</button>
-          </div>
-        </div>
-
-        <div class="explorer-main">
-          <div class="chart-frame">
-            <svg id="svg-south" class="nautical-svg" viewBox="0 0 640 580" role="img" aria-label="Mapa nautyczna trasy z Martyniki przez Grenadyny na Grenadę"></svg>
-            <div class="chart-footer-bar">
-              <span>● Złota linia: kurs z pasatem · ● Turkus: aktywny odcinek</span>
-              <span>Kliknij numer wyspy (1–9)</span>
-            </div>
-          </div>
-
-          <div class="chapter-reader">
-            <div class="reader-photo-wrap">
-              <img id="south-photo" src="assets/grenadines-tobago-cays.jpg" alt="Tobago Cays" />
-              <div class="reader-photo-overlay">
-                <span class="reader-day-kicker" id="south-kicker"></span>
-                <h4 class="reader-stop-title" id="south-title"></h4>
-              </div>
-            </div>
-
-            <div class="reader-body">
-              <div class="stop-pills-row" id="south-step-pills"></div>
-
-              <div class="nautical-strip">
-                <div class="n-cell"><span>Odcinek</span><strong id="south-nm"></strong></div>
-                <div class="n-cell"><span>Pod żaglami</span><strong id="south-time"></strong></div>
-                <div class="n-cell"><span>Stan morza</span><strong id="south-sea"></strong></div>
-              </div>
-
-              <p class="reader-story-text" id="south-story"></p>
-
-              <div class="dual-perspective">
-                <div class="dp-box dp-kids" id="south-kids"></div>
-                <div class="dp-box dp-parents" id="south-parents"></div>
-              </div>
-
-              <div class="dp-skipper" id="south-skipper"></div>
-
-              <div class="reader-nav">
-                <button type="button" id="south-prev">← Poprzedni rozdział trasy</button>
-                <button type="button" id="south-next">Następny rozdział trasy →</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Honest Captain Ledger: South -->
-      <div class="honest-ledger">
-        <div class="ledger-col">
-          <h4 style="color:var(--south);">Dlaczego zakochacie się w tym szlaku</h4>
-          <ul>
-            <li><strong>Prawdziwa epopeja morska bez tłumów:</strong> każda wyspa zmienia język, kuchnię i geologię — od francuskich piekarni, przez pionowe wulkany dżungli, po bezludny atol żółwi.</li>
-            <li><strong>Wiatr pracuje dla Was (w P1 i P3):</strong> płynąc na południe nie walczycie z pasatem — katamaran sunie stabilnym półwiatrem.</li>
-            <li><strong>Stan wysp 2025/2026:</strong> rafa i żółwie w Tobago Cays są w nienaruszonym stanie, falochron w Salt Whistle Bay odbudowano, a lokalna gościnność na Carriacou i Union Island po odbudowie z 2024 r. chwyta za serce.</li>
-          </ul>
-        </div>
-
-        <div class="ledger-col">
-          <h4 style="color:var(--south-warm);">O czym uczciwy organizator uprzedza wcześniej</h4>
-          <ul>
-            <li><strong>Dwa otwarte kanały oceaniczne:</strong> przeskok na St. Lucię (4 h) i wzdłuż St. Vincent na Bequię (7 h) oznacza falę 1,8–2,2 m — małym dzieciom warto rano założyć opaski akupresurowe lub wybrać krótszy wariant P3.</li>
-            <li><strong>Cztery granice po drodze:</strong> kapitan odwiedza urzędy celne na St. Lucii, Bequii, Union Island i Carriacou (z rejestracją <em>SailClear</em> zajmuje to ok. 35 minut w porcie, a na jachcie ze skipperem robi to za Was kapitan).</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- DEEP-DIVE BOUTIQUE DESTINATION GUIDE: 9 SOUTHERN ISLANDS -->
-      <div class="atlas-subchapter" id="atlas-poludnie">
-        <div class="atlas-header-row">
-          <div>
-            <span class="chapter-marker" style="color:var(--south);">Butikowy Przewodnik Krajoznawczo-Nautyczny · Wyspy 01 – 09</span>
-            <h3>Wielki Atlas Południa: Wyspa po Wyspie od Martyniki po Grenadę</h3>
-            <p>
-              Szczegółowa locja kotwicowisk ze szkicami podejściowymi, rodzajem dna, ukrytymi zatokami poza szlakiem masowych czarterów,
-              wiekowymi destylarniami rumu, plantacjami kakao, wrakami wulkanicznymi i taktyką mijania tłumów.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4 Crucial Caribbean Seamanship Rules for European Sailors -->
-        <div class="seamanship-vademecum">
-          <div class="vademecum-card">
-            <span>01 · Pułapka dla Europejczyka</span>
-            <strong>IALA Region B: Red Right Returning!</strong>
-            <p>Na całych Karaibach (także francuskiej Martynice, St. Barths i BVI!) wchodząc z morza do portu trzymasz <strong>CZERWONĄ pławę po PRAWEJ burcie</strong> — odwrotnie niż w Chorwacji, Grecji i na Bałtyku!</p>
-          </div>
-          <div class="vademecum-card">
-            <span>02 · Łączność Radiowa</span>
-            <strong>Kanał Roboczy VHF 68 (nie 09/17)</strong>
-            <p>Kanał 16 służy wyłącznie do wywołań alarmowych i służb, natomiast mariny, bazy czarterowe, kluby (BEYC, Port Louis, Le Marin) i rezerwacje homarów na Anegadzie pracują na <strong>VHF 68</strong>.</p>
-          </div>
-          <div class="vademecum-card">
-            <span>03 · Nawigacja Wzrokowa (09:30–15:30)</span>
-            <strong>Czytanie Rafy w Polaryzacji</strong>
-            <p>Mapy GPS na atolach mają błąd do 40 m. W słońcu: <strong>brąz/rdza</strong> = koral &lt;0,8 m, <strong>ciemna zieleń</strong> = trawa morska (zakaz kotwicy), <strong>jasny neonowy turkus</strong> = biały piasek 2,5–5 m!</p>
-          </div>
-          <div class="vademecum-card">
-            <span>04 · Wielkie Regaty Karaibów</span>
-            <strong>Kalendarz Klasyków Żeglarskich</strong>
-            <p><em>Grenada Sailing Week</em> (koniec I), <em>Heineken Regatta SXM</em> (początek III), <em>St. Barths Bucket &amp; Les Voiles</em> (III/IV), <em>BVI Spring Regatta</em> (III/IV) oraz kultowe <em>Bequia Easter Regatta</em>.</p>
-          </div>
-        </div>
-
-        <nav class="island-jump-strip" id="south-jump-strip" aria-label="Skocz do wyspy południowej"></nav>
-
-        <div class="atlas-lens-bar" role="tablist" aria-label="Filtruj przewodnik po wyspach południowych">
-          <span class="lens-label">Filtr konesera:</span>
-          <button type="button" class="lens-btn active" data-south-lens="all">Wszystkie 9 Destynacji</button>
-          <button type="button" class="lens-btn" data-south-lens="anchorage">Locja &amp; Ciche Kotwicowiska</button>
-          <button type="button" class="lens-btn" data-south-lens="reef">Rafy, Żółwie &amp; Snorkeling</button>
-          <button type="button" class="lens-btn" data-south-lens="rum">Destylarnie Rumu &amp; Kuchnia</button>
-          <button type="button" class="lens-btn" data-south-lens="history">Historia Morska &amp; Szlaki Lądowe</button>
-        </div>
-
-        <div class="folios-stack" id="south-folios-stack"></div>
+        <div class="cabin-hull" id="cabin-hull" aria-label="Plan kabin"></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       CHAPTER IV: ACT NORTH — ST. MARTIN -> ANGUILLA -> BVI
-       ==================================================================== -->
-  <section class="chapter section-dark" id="akt-polnocny">
-    <div class="container">
-      <div class="expedition-story-lead">
-        <div>
-          <span class="chapter-marker">Rozdział IV · Opowieść Północy</span>
-          <h2 class="display-title">Szmaragdowy Labirynt Wysp Skarbów: <em>Ze St. Martin na BVI</em></h2>
-          <div class="editorial-prose">
-            <p>
-              Wyobraź sobie archipelag sześćdziesięciu wysp ułożonych przez naturę w idealny krąg ochronny. Atlantycka fala zatrzymuje
-              się na zewnętrznych skałach, zamieniając dwudziestomilowy <strong>Kanał Sir Francisa Drake’a</strong> w gigantyczną,
-              spokojną jak alpejskie jezioro szmaragdową lagunę. Każda kolejna wyspa leży godzinę żeglugi przed dziobem — zanim dzieci
-              zdążą zapytać „daleko jeszcze?”, wpływacie z latarkami do jaskini piratów albo wchodzicie między granitowe głazy
-              wielkości kamienic.
-            </p>
-            <p>
-              Lądując z Europy na <strong>St. Martin (SXM)</strong>, możesz rozegrać tę opowieść na trzy sposoby: przeskoczyć w 45 minut
-              samolotem widokowym prosto na Tortolę w sercu BVI (<strong>N1</strong>), pożeglować przez St. Barths, Anguillę i 80 mil oceanu
-              na BVI (<strong>N2</strong>), albo spędzić tydzień na francusko-brytyjskiej riwierze wokół samego St. Martin (<strong>N3</strong>).
-            </p>
-          </div>
-        </div>
-
-        <div class="story-atmosphere-box">
-          <span class="chapter-marker" style="margin-bottom:8px; color:var(--north-bright);">DNA Wyprawy Północnej</span>
-          <h3 style="font-family:var(--font-serif); font-size:1.75rem; margin:0 0 8px;">Dla kogo stworzony jest ten szlak?</h3>
-          <p style="margin:0; font-size:0.92rem; color:rgba(255,255,255,0.82);">
-            Bezapelacyjny numer jeden na świecie na <strong>pierwszy rodzinny rejs po Karaibach</strong>, na krótszy urlop
-            (<strong>7–10 dni</strong>) oraz dla załóg z <strong>młodszymi dziećmi (3–9 lat)</strong> lub osobami obawiającymi się
-            choroby morskiej. Zero stresu nawigacyjnego i perfekcyjna infrastruktura.
-          </p>
-          <div class="atmo-grid">
-            <div class="atmo-stat"><span>Fala w Kanale Drake’a</span><strong>0,3 – 0,8 m (jak jezioro)</strong></div>
-            <div class="atmo-stat"><span>Dzienny czas żeglugi</span><strong>1,0 – 2,2 h na widoczność</strong></div>
-            <div class="atmo-stat"><span>Odprawy wewnątrz BVI</span><strong>Zero formalności (w N1)</strong></div>
-            <div class="atmo-stat"><span>Cumowanie na noc</span><strong>Setki bojek z aplikacji</strong></div>
-          </div>
+  <!-- ================================================================ ROUTES -->
+  <section class="section" id="trasy">
+    <div class="wrap-wide">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Trasy dzień po dniu</span>
+        <h2 class="headline">Każdy dzień ułożony co do godziny.</h2>
+        <p class="lede">Kliknij dzień, a mapa pokaże przelot. Daty są przykładowe i ułożone tak, żeby trafić na lokalne imprezy, pełnię księżyca i spokojniejsze zatoki.</p>
+        <div class="seg seg--lg" data-route-seg role="group" aria-label="Trasa">
+          <button type="button" data-route="south" aria-pressed="true">Południe · Martynika → Grenada</button>
+          <button type="button" data-route="north" aria-pressed="false">Północ · St. Barths → BVI</button>
         </div>
       </div>
 
-      <!-- Interactive Photographic & Cartographic Explorer: NORTH -->
-      <div class="voyage-explorer" style="background:var(--ocean-850);">
-        <div class="explorer-toolbar">
-          <div>
-            <span class="eyebrow" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--north-bright); text-transform:uppercase; letter-spacing:0.12em;">Interaktywny Atlas Wyprawy Północnej</span>
-            <h3>Porównaj na Mapie 3 Sposoby Połączenia St. Martin i BVI</h3>
-          </div>
-          <div class="variant-pills" role="tablist" aria-label="Warianty trasy północnej">
-            <button type="button" class="var-pill active-north" data-north-var="N1">N1: Pętla BVI (Smart-Hub z SXM)</button>
-            <button type="button" class="var-pill" data-north-var="N2">N2: Pełny Przelot SXM → BVI (80 NM)</button>
-            <button type="button" class="var-pill" data-north-var="N3">N3: Trójkąt SXM · Anguilla · St. Barths</button>
-          </div>
-        </div>
-
-        <div class="explorer-main">
-          <div class="chart-frame">
-            <svg id="svg-north" class="nautical-svg" viewBox="0 0 640 580" role="img" aria-label="Mapa nautyczna Brytyjskich Wysp Dziewiczych i szlaku ze St. Martin"></svg>
-            <div class="chart-footer-bar">
-              <span>● Błękitna elipsa: osłonięty Kanał Drake’a · ● Złoto: trasa katamaranu</span>
-              <span>Kliknij numer wyspy lub zmień wariant N1–N3</span>
-            </div>
-          </div>
-
-          <div class="chapter-reader">
-            <div class="reader-photo-wrap">
-              <img id="north-photo" src="assets/bvi-the-baths.jpg" alt="The Baths Virgin Gorda" />
-              <div class="reader-photo-overlay">
-                <span class="reader-day-kicker" id="north-kicker"></span>
-                <h4 class="reader-stop-title" id="north-title"></h4>
-              </div>
-            </div>
-
-            <div class="reader-body">
-              <div class="stop-pills-row" id="north-step-pills"></div>
-
-              <div class="nautical-strip">
-                <div class="n-cell"><span>Odcinek</span><strong id="north-nm"></strong></div>
-                <div class="n-cell"><span>Czas przelotu</span><strong id="north-time"></strong></div>
-                <div class="n-cell"><span>Akwen</span><strong id="north-sea"></strong></div>
-              </div>
-
-              <p class="reader-story-text" id="north-story"></p>
-
-              <div class="dual-perspective">
-                <div class="dp-box dp-kids" id="north-kids"></div>
-                <div class="dp-box dp-parents" id="north-parents"></div>
-              </div>
-
-              <div class="dp-skipper" id="north-skipper"></div>
-
-              <div class="reader-nav">
-                <button type="button" id="north-prev">← Poprzedni rozdział trasy</button>
-                <button type="button" id="north-next">Następny rozdział trasy →</button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="wrap" style="width:min(1120px,100%)">
+        <div id="route-head"></div>
+        <div class="route-meta" id="route-meta" style="margin-bottom:36px"></div>
       </div>
 
-      <!-- Honest Captain Ledger: North -->
-      <div class="honest-ledger">
-        <div class="ledger-col">
-          <h4 style="color:var(--north-bright);">Dlaczego rodziny wracają na BVI wielokrotnie</h4>
-          <ul>
-            <li><strong>Naturalny plac zabaw bez zmęczenia podróżą:</strong> skalny labirynt <em>The Baths</em>, jaskinie z latarkami na <em>Norman Island</em>, karmienie tarponów, flamingi na <em>Anegadzie</em> i wysepka <em>Sandy Spit</em> oddalone są od siebie o godzinę spokojnego żeglowania.</li>
-            <li><strong>Wygoda aplikacji BoatyBall:</strong> o 07:00 rano rezerwujesz ze smartfona numerowaną boję na wieczór ($70), dzięki czemu nie ścigasz się z nikim po południu i masz pełen dzień na pływanie z dziećmi.</li>
-          </ul>
-        </div>
-
-        <div class="ledger-col">
-          <h4 style="color:var(--brass-bright);">O czym uczciwy organizator uprzedza wcześniej</h4>
-          <ul>
-            <li><strong>Pułapka płynięcia jachtem z SXM przez Anegada Passage:</strong> bezpośredni rejs czarterowy ze St. Martin na BVI oznacza 12 godzin otwartego oceanu, zakazy dla bareboatów i wysoki podatek BVI dla obcych jachtów ($16/os./dzień + opłata One-Way). Z dziećmi znacznie mądrzej dolecieć z SXM na Tortolę w 45 min samolotem <em>Winair</em>!</li>
-            <li><strong>Wyższy budżet i popularność w USA:</strong> zatoki BVI są zimą znacznie liczniej odwiedzane niż dzikie Grenadyny, a ceny w restauracjach plażowych odpowiadają kurortom w USA.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- DEEP-DIVE BOUTIQUE DESTINATION GUIDE: 9 NORTHERN ISLANDS -->
-      <div class="atlas-subchapter" id="atlas-polnoc">
-        <div class="atlas-header-row">
-          <div>
-            <span class="chapter-marker" style="color:var(--north-bright);">Butikowy Przewodnik Krajoznawczo-Nautyczny · Wyspy 10 – 18</span>
-            <h3>Wielki Atlas Północy: Od St. Martin, Anguilli i St. Barths po Całe BVI</h3>
-            <p>
-              Kompletna monografia dziewięciu północnych krain: rygory parków morskich Anguilli, szwedzkie dziedzictwo St. Barths,
-              prawdziwy hiszpański skarb z 1750 r. na Norman Island, nowo otwarty Peter Island Yacht Club, śruba RMS Rhone i atol Anegady.
-            </p>
+      <div class="itin">
+        <div class="map-card">
+          <div id="map" class="map"></div>
+          <div class="map-fallback" id="map-fallback">Mapa ładuje się z internetu (Leaflet + CARTO). Bez sieci zobaczysz tylko listę dni.</div>
+          <div class="map-fit" id="map-fit"></div>
+          <div class="map-legend">
+            <span><i id="legend-sail" style="background:var(--south)"></i>Przelot katamaranem</span>
+            <span><i style="background:#86868b"></i>Lot / transfer lądowy</span>
           </div>
         </div>
-
-        <nav class="island-jump-strip" id="north-jump-strip" aria-label="Skocz do wyspy północnej"></nav>
-
-        <div class="atlas-lens-bar" role="tablist" aria-label="Filtruj przewodnik po wyspach północnych">
-          <span class="lens-label">Filtr konesera:</span>
-          <button type="button" class="lens-btn active" data-north-lens="all">Wszystkie 9 Destynacji</button>
-          <button type="button" class="lens-btn" data-north-lens="anchorage">Locja, Boje &amp; Ciche Zatoki</button>
-          <button type="button" class="lens-btn" data-north-lens="reef">Rafy, Jaskinie &amp; Wraki</button>
-          <button type="button" class="lens-btn" data-north-lens="rum">Rum-Bary, Homary &amp; Kuchnia</button>
-          <button type="button" class="lens-btn" data-north-lens="history">Historia Piracka &amp; Ląd</button>
-        </div>
-
-        <div class="folios-stack" id="north-folios-stack"></div>
+        <div class="days" id="days"></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       CHAPTER V: INTERACTIVE CATAMARAN DECK BLUEPRINT & PACKAGES
-       ==================================================================== -->
-  <section class="chapter chapter-sand" id="architektura-jachtu">
-    <div class="container">
-      <div class="chapter-intro">
-        <span class="chapter-marker">Rozdział V · Twój Jacht, Pakiety i Concierge</span>
-        <h2 class="display-title">Zajrzyj na pokład <em>50-stopowego katamaranu</em> i wybierz gotowy scenariusz</h2>
-        <p class="editorial-prose" style="font-size:1.05rem;">
-          Wybór stoczni nie jest kwestią logo na burcie — konstrukcja dziobu i pokładu sprawia, że jeden katamaran lepiej tnie
-          oceaniczną falę w drodze na Grenadę, a inny zamienia się w otwartą willę na gładkich wodach BVI. Przełączaj poniżej
-          <strong>trzy flagowe architektury pokładu</strong> i klikaj punkty <strong>1–5</strong> na rzucie jachtu.
-        </p>
+  <!-- ================================================================ DESTINATIONS -->
+  <section class="section section--alt" id="wyspy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Wyspy</span>
+        <h2 class="headline">18 miejsc. To, czego nie ma w przewodnikach.</h2>
+        <p class="lede" style="margin-bottom:0">Dla każdej wyspy: co tam robić, gdzie zarezerwować stolik, osobne wskazówki z dziećmi i bez nich oraz to, co mówi skipper. Kliknij kartę.</p>
       </div>
-
-      <!-- Dynamic SVG Yacht Deck Blueprint Studio -->
-      <div class="blueprint-studio">
-        <div class="hull-selector-bar" role="tablist" aria-label="Wybierz architekturę katamaranu">
-          <button type="button" class="hull-tab" data-hull="fp">
-            <span>Mistrz Fali &amp; Płytkich Raf</span>
-            <strong>Fountaine Pajot Aura 51 / Elba 45</strong>
-            <small>Zanurzenie 1,20–1,30 m · Dach solarny · Faworyt na Grenadyny</small>
-          </button>
-
-          <button type="button" class="hull-tab active" data-hull="lagoon">
-            <span>Złoty Standard Rodzinny</span>
-            <strong>Lagoon 46 / Lagoon 51</strong>
-            <small>Wysoki Flybridge oddzielający liny od dzieci · Uniwersalny na obie trasy</small>
-          </button>
-
-          <button type="button" class="hull-tab" data-hull="bali">
-            <span>Pływający Penthouse</span>
-            <strong>Bali 4.8 Open Space</strong>
-            <small>Sztywny salon na dziobie zamiast siatek + brama salonu · Król płaskich wód BVI</small>
-          </button>
+      <div class="dest-filter">
+        <div class="seg" data-dest-seg role="group" aria-label="Region">
+          <button type="button" data-dest="all" aria-pressed="true">Wszystkie</button>
+          <button type="button" data-dest="south" aria-pressed="false">Południe</button>
+          <button type="button" data-dest="north" aria-pressed="false">Północ</button>
         </div>
-
-        <div class="blueprint-body">
-          <div class="deck-svg-box">
-            <svg id="deck-blueprint-svg" class="deck-svg" viewBox="0 0 640 310" role="img" aria-label="Interaktywny rzut architektoniczny pokładu 50-stopowego katamaranu"></svg>
-          </div>
-
-          <div class="deck-inspector">
-            <span class="eyebrow" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--brass-bright); text-transform:uppercase;">Charakterystyka Kadłuba</span>
-            <h4 id="hull-title"></h4>
-            <div class="hull-verdict-pills" id="hull-pills"></div>
-            <p id="hull-desc" style="margin:0; font-size:0.9rem; color:rgba(255,255,255,0.84); line-height:1.65;"></p>
-
-            <div class="zone-spotlight">
-              <strong id="zone-title"></strong>
-              <p id="zone-text"></p>
-            </div>
-          </div>
+        <div class="scroller-nav">
+          <button type="button" data-scroll="-1" aria-label="Wstecz">‹</button>
+          <button type="button" data-scroll="1" aria-label="Dalej">›</button>
         </div>
       </div>
+    </div>
+    <div class="wrap">
+      <div class="scroller" id="dest-scroller"></div>
+    </div>
+  </section>
 
-      <!-- 3 Curated Broker Expedition Packages -->
-      <div style="text-align:center; margin-bottom:30px;">
-        <span class="chapter-marker">Trzy Wzorcowe Rekomendacje Brokera</span>
-        <h3 class="display-title" style="font-size:2.3rem;">Jak wygląda kompletna wyprawa skrojona na miarę?</h3>
+  <dialog class="sheet" id="sheet" aria-label="Szczegóły wyspy">
+    <div class="sheet-scroll">
+      <button type="button" class="sheet-close" aria-label="Zamknij">×</button>
+      <div id="sheet-content"></div>
+    </div>
+  </dialog>
+
+  <!-- ================================================================ SECRETS -->
+  <section class="section section--dark" id="sekrety">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sekrety lokalsów</span>
+        <h2 class="headline">Rzeczy, które wie tylko ktoś, kto tu pływa.</h2>
+        <p class="lede">Godziny, zasady, rezerwacje i małe triki. To one decydują, czy cudowne miejsce będzie wasze, czy zatłoczone.</p>
+        <div class="seg seg--dark secret-filter" data-secret-seg role="group" aria-label="Region">
+          <button type="button" data-secret="all" aria-pressed="true">Wszystkie</button>
+          <button type="button" data-secret="south" aria-pressed="false">Południe</button>
+          <button type="button" data-secret="north" aria-pressed="false">Północ</button>
+        </div>
       </div>
+      <div class="secrets" id="secrets"></div>
+    </div>
+  </section>
 
-      <div class="packages-trio">
-        <article class="pkg-card">
-          <span class="crew-tier-tag" style="color:var(--north);">Propozycja 01 · Rodzina z Dziećmi 3–9 lat</span>
-          <h4>Szmaragdowy Smart-Hub BVI (10 dni)</h4>
-          <div class="pkg-price">~€26 900</div>
-          <span class="pkg-per">ok. €5 380 / os. (dla 5-os. rodziny z lotami KLM/AF + Winair)</span>
+  <!-- ================================================================ WHEN -->
+  <section class="section section--alt" id="kiedy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kiedy płynąć</span>
+        <h2 class="headline">Luty i początek marca.</h2>
+        <p class="lede">W tym oknie nie ma już świątecznych wiatrów ani tłumów z Wielkanocy i regat. Glonów <em>sargassum</em> jest najmniej w roku. Z dziećmi celujcie w <strong>ferie zimowe</strong>. Dorośli mogą też dołączyć do festiwali pod koniec stycznia.</p>
+      </div>
+      <div class="months reveal" aria-label="Sezonowość">
+        <div class="month m-wind">STY<i></i></div>
+        <div class="month m-best">LUT<i></i></div>
+        <div class="month m-best">MAR<i></i></div>
+        <div class="month m-good">KWI<i></i></div>
+        <div class="month m-good">MAJ<i></i></div>
+        <div class="month m-storm">CZE<i></i></div>
+        <div class="month m-storm">LIP<i></i></div>
+        <div class="month m-off">SIE<i></i></div>
+        <div class="month m-off">WRZ<i></i></div>
+        <div class="month m-off">PAŹ<i></i></div>
+        <div class="month m-storm">LIS<i></i></div>
+        <div class="month m-wind">GRU<i></i></div>
+      </div>
+      <div class="month-legend">
+        <span><i style="background:#34c759"></i>Najlepiej: stały pasat 15–20 kn, mało sargassum</span>
+        <span><i style="background:#a8e0b5"></i>Dobrze: słabszy wiatr, więcej glonów od maja</span>
+        <span><i style="background:#64d2ff"></i>Christmas winds: 20–28 kn w kanałach</span>
+        <span><i style="background:#ff9f0a"></i>Początek/koniec sezonu huraganów</span>
+        <span><i style="background:#ff453a"></i>Szczyt sezonu huraganów: wiele baz zamkniętych</span>
+      </div>
+      <h3 class="headline-s reveal">Kalendarz 2027 na trasie</h3>
+      <div class="events reveal" id="events"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ LOGISTICS -->
+  <section class="section" id="logistyka">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Logistyka</span>
+        <h2 class="headline">Lot, transfer, odprawy. Bez niespodzianek.</h2>
+        <p class="lede">12 osób z bagażem to już mała operacja. Te rzeczy trzeba ustawić z wyprzedzeniem, bo potem nie da się ich naprawić.</p>
+      </div>
+      <div class="logi">
+        <div class="logi-card reveal">
+          <h3>Południe: Martynika → Grenada</h3>
           <ul>
-            <li><strong>Trasa:</strong> Lot na St. Martin + 45 min Winair → 10 dni w Kanale Drake’a (Norman Caves, The Baths, Anegada, Sandy Spit)</li>
-            <li><strong>Jacht:</strong> <em>Bali 4.8</em> lub <em>Lagoon 46</em> z odsalarką i klimatyzacją</li>
-            <li><strong>Załoga:</strong> Zawodowy lokalny Skipper + Kucharz w kabinach dziobowych</li>
+            <li><b>Tam:</b> Warszawa → Paryż CDG → Fort-de-France (Air France na jednym bilecie). Od 29.03.2026 AF lata na Martynikę wyłącznie z CDG. Air Caraïbes i Corsair latają z Orly, a to oznacza przejazd CDG→ORY, więc odpada.</li>
+            <li><b>Powrót:</b> Grenada (GND) → Londyn: British Airways z Gatwick albo Virgin Atlantic z Heathrow (zimą 2–3×/tydz. przez Barbados). Dalej do Warszawy. Kupujcie bilet <em>open-jaw</em> i pilnujcie przesiadki airside, bo landside wymaga brytyjskiego ETA.</li>
+            <li><b>Czarter one-way:</b> Le Marin → Grenada robi Dream Yacht, ale tylko na zapytanie. Sprawdzony produkt to Moorings/Sunsail St. Lucia → Grenada (10 dni / 11 nocy), tylko że ich jachty mają 5 kabin.</li>
+            <li><b>Odprawy:</b> 4 kraje. Martynika (online), St. Lucia, SVG (Bequia, wyjście w Clifton), Grenada (wejście w Tyrrel Bay na Carriacou). Wszystko przez SailClear, a robi to skipper.</li>
           </ul>
-          <button type="button" class="pkg-load-btn" data-preset="bvi_family">Wczytaj ten wariant do konfiguratora ↓</button>
-        </article>
-
-        <article class="pkg-card" style="border:2px solid var(--south);">
-          <span class="crew-tier-tag" style="color:var(--south);">Propozycja 02 · Rodzina z Dziećmi 8–16 lat</span>
-          <h4>Wielka Ekspedycja Martynika → Grenada (12 dni)</h4>
-          <div class="pkg-price">~€28 200</div>
-          <span class="pkg-per">ok. €5 640 / os. (dla 5-os. rodziny za pełne 12 dni z lotami!)</span>
+        </div>
+        <div class="logi-card reveal">
+          <h3>Północ: St. Martin / St. Barths → BVI</h3>
           <ul>
-            <li><strong>Trasa:</strong> One-Way z wiatrem: Le Marin → Pitony St. Lucii → Bequia → Mustique → 2 dni Tobago Cays → Grenada</li>
-            <li><strong>Jacht:</strong> <em>Fountaine Pajot Elba 45</em> lub <em>Lagoon 46</em></li>
-            <li><strong>Załoga:</strong> Lokalny Skipper (robi wszystkie odprawy!) + Kucharz</li>
+            <li><b>Tam i z powrotem:</b> Warszawa → CDG → St. Martin (AF, od 1.02.2027 na A350) albo przez Amsterdam (KLM). Jeden bilet powrotny.</li>
+            <li><b>Na Tortolę:</b> Winair lata ATR-em lub Twin Otterem: 23 kg bagażu, żadnych twardych walizek, nadmiar bagażu leci „standby”. Dla 12 osób lepiej wziąć <b>lot czarterowy</b> SXM/SBH → EIS za ok. $4–8 tys. w jedną stronę. Plan B: American Airlines przez Miami (potrzebna ESTA).</li>
+            <li><b>Jachtem z SXM na BVI się nie da:</b> floty z St. Martin nie wypuszczają jachtów na BVI. Obce jachty czarterowe potrzebują licencji CRVL i płacą $16/os./dzień.</li>
+            <li><b>BVI:</b> przez cały rejs zero odpraw. ED card online (72 h przed przylotem), opłata $10/os. na wejściu.</li>
           </ul>
-          <button type="button" class="pkg-load-btn" data-preset="south_expedition">Wczytaj ten wariant do konfiguratora ↓</button>
-        </article>
-
-        <article class="pkg-card">
-          <span class="crew-tier-tag">Propozycja 03 · 2 Zaprzyjaźnione Rodziny (4+4 os.)</span>
-          <h4>Flagowy 51 ft All-Inclusive VIP w Maju (12 dni)</h4>
-          <div class="pkg-price">~€55 800</div>
-          <span class="pkg-per">tylko ~€6 975 / os. przy podziale na 2 rodziny (8 osób)!</span>
+        </div>
+        <div class="logi-card logi-card--wide reveal">
+          <h3>Przepływ dnia przylotu dla 12 osób</h3>
+          <div class="flow">
+            <div><b>T−3 tygodnie</b>Lista zakupów idzie do bazy albo do provisionera, dostawa prosto na jacht. Dla 12 osób to ok. 40 kartonów.</div>
+            <div><b>T−72 h</b>ED cards (BVI / Sint Maarten), SailClear, lista załogi z numerami paszportów do skippera.</div>
+            <div><b>Dzień 0</b>Przylot i noc w hotelu. Nikt nie przejmuje jachtu po 20 godzinach podróży.</div>
+            <div><b>Dzień 1</b>Check-in o 12–14. Briefing, zakupy już na pokładzie, pierwsza zatoka 30–60 min od bazy.</div>
+          </div>
+        </div>
+        <div class="logi-card reveal">
+          <h3>Dokumenty (obywatele PL)</h3>
           <ul>
-            <li><strong>Sekret brokera:</strong> Dzieląc 51-stopowy jacht właścicielski w złotym sezonie majowym na dwie rodziny, otrzymujecie 5★ serwis Crewed VIP w cenie zwykłego czarteru!</li>
-            <li><strong>W cenie:</strong> <em>FP Aura 51 / Lagoon 51</em>, Kapitan + Szef Kuchni gourmet, pełne wyżywienie, open bar, SeaBoby i loty</li>
-          </ul>
-          <button type="button" class="pkg-load-btn" data-preset="two_families_vip">Wczytaj ten wariant do konfiguratora ↓</button>
-        </article>
-      </div>
-
-      <!-- Custom Expedition Cost Configurator -->
-      <div class="concierge-calc" id="konfigurator">
-        <div>
-          <span class="eyebrow" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--brass-bright); text-transform:uppercase;">Indywidualny Konfigurator Wyprawy</span>
-          <h3 style="font-family:var(--font-serif); font-size:2rem; margin:4px 0 8px;">Dopasuj parametry do swojej rodziny</h3>
-          <p style="margin:0; font-size:0.88rem; color:rgba(255,255,255,0.75);">
-            Kalkulacja obejmuje pełny koszt od drzwi do drzwi: czarter katamaranu, wybraną załogę, opłaty One-Way, podatki lokalne
-            (w tym różnicę $4 vs $16/dzień na BVI), boje BoatyBall, wyżywienie oraz bilety lotnicze z Polski.
-          </p>
-
-          <div class="calc-grid">
-            <div class="c-field wide">
-              <label for="c-route">Scenariusz trasy</label>
-              <select id="c-route">
-                <option value="P1">P1: Martynika → Grenadyny → Grenada (One-Way z wiatrem)</option>
-                <option value="P2">P2: Pętla Martynika ↔ Tobago Cays ↔ Martynika (bez opłaty One-Way)</option>
-                <option value="N1">N1: Smart-Hub St. Martin + Winair → Pętla BVI z Tortoli</option>
-                <option value="N2">N2: Pełny Przelot St. Martin → Anguilla → Anegada Passage → BVI</option>
-                <option value="N3">N3: Trójkąt St. Martin ↔ Anguilla ↔ St. Barths</option>
-              </select>
-            </div>
-
-            <div class="c-field">
-              <label for="c-days">Długość rejsu</label>
-              <select id="c-days">
-                <option value="7">7 dni</option>
-                <option value="10">10 dni</option>
-                <option value="12" selected>12 dni</option>
-                <option value="14">14 dni</option>
-              </select>
-            </div>
-
-            <div class="c-field">
-              <label for="c-yacht">Wielkość katamaranu</label>
-              <select id="c-yacht">
-                <option value="46" selected>45–46 stóp (Elba 45 / Lagoon 46)</option>
-                <option value="51">48–51 stóp (Bali 4.8 / Lagoon 51 / Aura 51)</option>
-              </select>
-            </div>
-
-            <div class="c-field">
-              <label for="c-crew">Załoga na pokładzie</label>
-              <select id="c-crew">
-                <option value="bareboat">Bareboat (Prowadzę sam)</option>
-                <option value="skipper">Z lokalnym Skipperem</option>
-                <option value="skipper_chef" selected>Skipper + Kucharz</option>
-                <option value="vip">5★ Crewed VIP All-Inclusive (z wyżywieniem i zabawkami)</option>
-              </select>
-            </div>
-
-            <div class="c-field">
-              <label for="c-season">Termin w roku</label>
-              <select id="c-season">
-                <option value="high" selected>Zima / Wiosna (Styczeń – Kwiecień)</option>
-                <option value="shoulder">Złoty Maj / Listopad (-22% i puste zatoki)</option>
-                <option value="xmas">Święta / Sylwester (Peak)</option>
-              </select>
-            </div>
-
-            <div class="c-field wide">
-              <label for="c-pax">Liczba uczestników (4–5 = jedna rodzina · 8–10 = dwie rodziny): <strong id="c-pax-lbl" style="color:var(--brass-bright);">5 os.</strong></label>
-              <input type="range" id="c-pax" min="4" max="10" step="1" value="5" />
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-receipt" aria-live="polite">
-          <span style="font-family:var(--font-mono); font-size:0.71rem; text-transform:uppercase; color:rgba(255,255,255,0.6);">Całkowity Budżet Wyprawy</span>
-          <div class="receipt-total" id="r-total">€0</div>
-          <div class="receipt-sub" id="r-sub"></div>
-          <ul class="receipt-lines">
-            <li><span>Czarter katamaranu:</span><strong id="r-charter"></strong></li>
-            <li><span>Skipper &amp; Szef Kuchni:</span><strong id="r-crew"></strong></li>
-            <li><span>Podatki, One-Way, parki, boje i paliwo:</span><strong id="r-fees"></strong></li>
-            <li><span>Wyżywienie na jachcie i kolacje na wyspach:</span><strong id="r-food"></strong></li>
-            <li><span>Loty transatlantyckie i regionalne z Polski:</span><strong id="r-flights"></strong></li>
+            <li>Paszport ważny 6 miesięcy od powrotu. Wymagają tego St. Lucia, SVG i Grenada, a linie lotnicze to egzekwują.</li>
+            <li>Martynika i francuskie St. Martin to UE poza Schengen (wystarczy dowód osobisty). Na resztę trasy potrzebny paszport.</li>
+            <li>Każde dziecko ma własny paszport. Jeśli leci z jednym rodzicem, potrzebna zgoda drugiego (PL/EN).</li>
+            <li>ESTA ($40) tylko przy przesiadce w USA (Miami, San Juan).</li>
           </ul>
         </div>
-      </div>
-
-      <!-- Concierge: Season Visual Ribbon + Flight Connections -->
-      <div class="concierge-duel">
-        <div class="concierge-panel">
-          <span class="crew-tier-tag">Kalendarz Pasatu i Sargassum</span>
-          <h4>Kiedy warunki dla dzieci są idealne?</h4>
-          <div class="season-bar-visual">
-            <div class="s-month s-windy" title="Grudzień: słonecznie, silniejsze Christmas Winds">GRU</div>
-            <div class="s-month s-windy" title="Styczeń: pięknie, rześki pasat 18-24 w.">STY</div>
-            <div class="s-month s-ideal" title="Luty: absolutny ideał">LUT</div>
-            <div class="s-month s-ideal" title="Marzec: łagodniejsza fala, ideał dla dzieci">MAR</div>
-            <div class="s-month s-ideal" title="Kwiecień: perfekcyjna pogoda">KWI</div>
-            <div class="s-month s-sweet" title="Maj: złoty miesiąc - mniejszy tłok i niższe ceny!">MAJ</div>
-            <div class="s-month s-sweet" title="Czerwiec: ciepło, rośnie sargassum">CZE</div>
-            <div class="s-month s-storm" title="Lipiec: początek ryzyka tropikalnego">LIP</div>
-            <div class="s-month s-storm" title="Sierpień: szczyt sezonu huraganów">SIE</div>
-            <div class="s-month s-storm" title="Wrzesień: bazy BVI zamknięte">WRZ</div>
-            <div class="s-month s-storm" title="Październik: koniec pory deszczowej">PAŹ</div>
-            <div class="s-month s-sweet" title="Połowa listopada: świetny zielony start sezonu">LIS</div>
-          </div>
-          <p style="margin:0; font-size:0.86rem; color:var(--ink-700);">
-            <strong>Luty – Kwiecień</strong> gwarantują krystaliczną wodę, brak wodorostów <em>sargassum</em> po zawietrznych
-            stronach wysp i równy pasat. <strong>Maj</strong> to ukryty klejnot: cieplejsza woda (28,5°C), łagodny wiatr 12–16 w.,
-            o połowę mniej łódek na BVI i ceny niższe o ponad 20%.
-          </p>
-        </div>
-
-        <div class="concierge-panel">
-          <span class="crew-tier-tag">Logistyka Lotnicza z Polski</span>
-          <h4>Najwygodniejsze połączenia z jedną przesiadką</h4>
-          <p style="margin:0 0 10px; font-size:0.87rem; color:var(--ink-700);">
-            <strong>Szlak Południowy (Martynika → Grenada):</strong> Wylot z Warszawy na jednym bilecie <strong>Air France</strong> przez Paryż
-            do Fort-de-France (FDF — 35 min od mariny Le Marin). Powrót z Grenady (GND — 15 min od Port Louis Marina) na jednym bilecie
-            <strong>British Airways</strong> przez Londyn lub <strong>Condor</strong> przez Frankfurt.
-          </p>
-          <p style="margin:0; font-size:0.87rem; color:var(--ink-700);">
-            <strong>Szlak Północny (St. Martin → BVI):</strong> Jeden bilet powrotny <strong>KLM przez Amsterdam</strong> lub
-            <strong>Air France przez Paryż</strong> na St. Martin (SXM). W wariancie N1 następnego ranka 45-minutowy lot widokowy
-            <strong>Winair</strong> na Tortolę (EIS), tuż obok marin czarterowych.
-          </p>
-        </div>
-      </div>
-
-      <!-- Calm, Authoritative Family Safety Briefing -->
-      <div class="safety-editorial-box">
-        <span class="crew-tier-tag">Spokój Ducha Rodzica · Briefing Kapitański</span>
-        <h4 style="font-family:var(--font-serif); font-size:1.75rem; margin:2px 0 6px;">Trzy proste zasady, dzięki którym Karaiby są w pełni bezpieczne</h4>
-        <div class="safety-columns">
-          <div>
-            <h5>1. Na plaży i przy stole</h5>
-            <p>
-              Pokaż dzieciom drzewa <em>manchineel</em> o małych zielonych owocach (często z <strong>czerwoną opaską na pniu</strong>) —
-              nie dotykamy ich i nie chowamy się pod nimi w deszczu. W kuchni wybieramy wyłącznie ryby oceaniczne
-              (<strong>mahi-mahi, tuńczyk, wahoo</strong>) oraz homary, unikając dużych drapieżników rafowych (ochrona przed <em>ciguaterą</em>).
-            </p>
-          </div>
-          <div>
-            <h5>2. W wodzie i na słońcu</h5>
-            <p>
-              Koszulki do pływania z długim rękawem UV (<em>rashguards</em>) chronią dzieci podczas godzinnych spotkań z żółwiami
-              nieporównywalnie lepiej niż kremy, a mineralny filtr <strong>Reef-Safe</strong> (wymagany w parkach morskich) oraz miękkie
-              buty do wody na głazy <em>The Baths</em> dają pełen komfort.
-            </p>
-          </div>
-          <div>
-            <h5>3. Na kotwicy w nocy</h5>
-            <p>
-              BVI słynie z niemal zerowej przestępczości i błyskawicznego serwisu technicznego. Na dzikszej St. Lucii i Grenadynach
-              wystarczy przestrzegać żeglarskiego rytuału: przed snem wciągamy ponton na żurawiki rufowe i przypinamy linką, a do biletów
-              dobieramy ubezpieczenie z transportem medycznym <em>Medevac</em>.
-            </p>
-          </div>
+        <div class="logi-card reveal">
+          <h3>Zdrowie</h3>
+          <ul>
+            <li>Ubezpieczenie z transportem lotniczym (min. €100 tys.). Poważne przypadki z BVI lecą do Puerto Rico albo Miami. Na południu najlepszy szpital jest w Fort-de-France (CHU, z komorą hiperbaryczną).</li>
+            <li>Denga występuje na Martynice i w regionie, choć pod koniec 2026 było spokojnie. Repelent z DEET/ikarydyną i moskitiery w lukach.</li>
+            <li>Szczepienia: WZW A plus aktualne podstawowe. Qdenga wymaga 2 dawek co 3 miesiące, więc konsultacja w poradni medycyny podróży jeszcze w styczniu.</li>
+            <li data-only="kids">Dla dzieci: dimenhydrynat przed kanałami (dawkę ustalić z pediatrą) i własne kamizelki 100N z paskiem kroczowym.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================================================================
-       EPILOGUE FOOTER
-       ==================================================================== -->
-  <footer class="epilogue-footer">
-    <div class="container">
-      <span class="chapter-marker">Epilog · Twój Następny Krok</span>
-      <h2>Niezależnie od tego, który kurs wybierzecie w tym roku — na drugim szlaku spotkacie się za rok</h2>
-      <p>
-        Pobierz lub otwórz pełną wersję literackiego przewodnika oraz źródłowe kompendium danych nautycznych przygotowane w folderze projektu.
-      </p>
-
-      <div class="epilogue-docs">
-        <a href="03_ATLAS_DESTYNACJI_BOUTIQUE_GUIDE.md" class="ep-btn gold">Otwórz Butikowy Atlas 18 Destynacji (.MD)</a>
-        <a href="02_PRZEWODNIK_ZEGLARSKI_RODZINNE_KARAIBY.md" class="ep-btn ghost">Przewodnik Narracyjny (.MD)</a>
-        <a href="01_DEEP_RESEARCH_DOSSIER.md" class="ep-btn ghost">Źródłowe Dossier Nautyczne (.MD)</a>
+  <!-- ================================================================ BUDGET -->
+  <section class="section section--alt" id="budzet">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Budżet</span>
+        <h2 class="headline">Uczciwie, od drzwi do drzwi.</h2>
+        <p class="lede">Ceny wyjściowe to stawki 2026. Cenniki na 2027 nie wyszły jeszcze w całości. Wszystko w euro, liczone dla aktualnego składu (przełącznik u góry).</p>
       </div>
-
-      <div class="footer-credits">
-        FamilyKaraiby Expedition Monograph · Opracowano na bazie źródeł Pelorus Yachting, The Moorings Crewed, Noonsite, SailClear, BVI National Parks Trust, BoatyBall oraz Tobago Cays Marine Park.
+      <div class="calc">
+        <div class="calc-form reveal">
+          <div class="field"><span class="label">Trasa</span>
+            <div class="seg" data-calc-route-seg>
+              <button type="button" data-calc-route="south" aria-pressed="true">Południe</button>
+              <button type="button" data-calc-route="north" aria-pressed="false">Północ</button>
+            </div>
+          </div>
+          <div class="field"><span class="label">Jacht</span>
+            <div class="seg" data-calc-boat-seg>
+              <button type="button" data-calc-boat="one" aria-pressed="true">1 × 50 ft</button>
+              <button type="button" data-calc-boat="two" aria-pressed="false">2 × 46 ft</button>
+              <button type="button" data-calc-boat="crewed" aria-pressed="false">Pełna załoga</button>
+            </div>
+          </div>
+          <div class="field"><span class="label">Termin</span>
+            <div class="seg" data-calc-season-seg>
+              <button type="button" data-calc-season="high" aria-pressed="true">Luty–kwiecień</button>
+              <button type="button" data-calc-season="shoulder" aria-pressed="false">Maj / grudzień</button>
+            </div>
+          </div>
+          <div class="field"><span class="label">Klasa lotu</span>
+            <div class="seg" data-calc-flights-seg>
+              <button type="button" data-calc-flights="eco" aria-pressed="true">Ekonomiczna</button>
+              <button type="button" data-calc-flights="prem" aria-pressed="false">Premium</button>
+              <button type="button" data-calc-flights="biz" aria-pressed="false">Biznes</button>
+            </div>
+          </div>
+          <p class="tiny" style="margin:0">Założenia: na pokładzie skipper i hostessa-kucharka, jedzenie załogi wliczone, 5 kolacji na lądzie, 1–2 noce hotelowe. Dziecko liczone jako 0,6 osoby dorosłej przy podziale kosztów. Nie wliczono napiwków w restauracjach (15–20% w BVI) ani zakupów.</p>
+        </div>
+        <div class="calc-out reveal">
+          <span class="eyebrow" style="color:#a1a1a6">Szacunek całości</span>
+          <div class="calc-total" id="calc-total">—</div>
+          <div class="calc-pp" id="calc-pp"></div>
+          <ul class="calc-lines" id="calc-lines"></ul>
+          <p class="calc-note">Widełki ±15%. Najszybciej drożeją jachty z 6 kabinami (jest ich mało) i loty w ferie. Rezerwacja w styczniu daje realny wybór.</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ BOOKING TIMELINE + SAFETY -->
+  <section class="section" id="plan">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <span class="eyebrow">Co rezerwować i kiedy</span>
+        <h2 class="headline-m">Plan na najbliższe tygodnie.</h2>
+        <div class="timeline-book" style="margin-top:32px">
+          <div class="tb-item now"><span class="when">Teraz (koniec grudnia)</span><h4>Decyzja: trasa, skład i 1 czy 2 jachty</h4><p>Jachtów z 6 kabinami na luty jest w każdej bazie tylko kilka.</p></div>
+          <div class="tb-item"><span class="when">Do 10 stycznia</span><h4>Jacht z opcją, grupowa rezerwacja lotów</h4><p>Działy grupowe AF-KLM i LOT przyjmują rezerwację od 10 osób z niewielką zaliczką, a nazwiska można podać później.</p></div>
+          <div class="tb-item"><span class="when">Do końca stycznia</span><h4>Skipper, hostessa, lot czarterowy, hotele</h4><p>Najlepsi skipperzy mają kalendarze zapełnione na sezon. Proście o referencje i potwierdzenie na piśmie: 11 pasażerów + 2 osoby załogi.</p></div>
+          <div class="tb-item"><span class="when">T−4 tygodnie</span><h4>Stoliki, przewodnicy, nurkowanie</h4><p>Dasheene, Basil's, Le Pressoir, przewodnik na Gros Piton, nurkowanie na Rhone, mule na Mustique, lot czarterowy na Tortolę.</p></div>
+          <div class="tb-item"><span class="when">T−1 tydzień</span><h4>Aplikacje i formularze</h4><p>BoatyBall (członkostwo $15 i zapisana karta), ED cards, SailClear, prognoza Windy i PredictWind.</p></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Bezpieczeństwo</span>
+        <h2 class="headline-m">Spokojnie, ale z głową.</h2>
+        <div class="safety" style="margin-top:32px">
+          <div class="safety-item"><h4>Ponton na noc w górę</h4><p>Według raportów CSSN za 2025 ponton i silnik to najczęściej kradzione rzeczy na całej trasie. W nocy podnosimy go na dawity, w dzień przypinamy linką. Gdy wszyscy idą na kolację, jacht zostaje zamknięty.</p></div>
+          <div class="safety-item"><h4>Północno-zachodnie St. Vincent tylko przelotem</h4><p>W Kearton's Bay w styczniu 2025 była próba napadu z bronią. Cumberland i Wallilabou co najwyżej w dzień, nigdy na noc. Na Anse Cochon (St. Lucia) po incydencie z lipca 2026 też nie nocujemy.</p></div>
+          <div class="safety-item"><h4>Manchineel i ciguatera</h4><p>Pierwszego dnia pokażcie wszystkim drzewo z „zielonymi jabłuszkami” (często z czerwonym pasem na pniu). Nie siadamy pod nim w deszczu. Na talerzu ryby oceaniczne (mahi-mahi, tuńczyk, wahoo), nigdy barrakuda ani duży grouper z rafy.</p></div>
+          <div class="safety-item" data-only="kids"><h4>Dzieci na pokładzie</h4><p>Siatki na relingach trzeba zamówić z wyprzedzeniem (płatne). Kamizelka obowiązkowo w pontonie i w trakcie żeglugi. Z rufy do wody tylko z dorosłym w wodzie. Maski i fajki w rozmiarze dziecięcym zabierzcie z Polski.</p></div>
+          <div class="safety-item" data-only="adults"><h4>Nurkowanie i rum</h4><p>Jeśli nurkujecie, weźcie ubezpieczenie DAN i zostawcie 24 h przerwy przed lotem. Rum z River Antoine (75%) nie poleci samolotem, ale wersja 69% może lecieć w bagażu rejestrowanym. Zasada skippera: po pierwszym rumie nikt nie prowadzi pontonu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ REVIEW -->
+  <section class="section section--alt" id="poprawki">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Recenzja poprzedniej wersji</span>
+        <h2 class="headline">Co poprawiłem i dlaczego.</h2>
+        <p class="lede">Poprzedni plan był ładnie napisany, ale miał kilka poważnych błędów w założeniach i sporo nieaktualnych faktów. Pełna lista jest w pliku <a href="00_RECENZJA_I_ERRATA.md">00_RECENZJA_I_ERRATA.md</a>.</p>
+      </div>
+      <div class="review-grid" id="review"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-docs">
+        <a href="04_PLAN_REJSU_2027_10-12_OSOB.md">Plan rejsu 2027 (.md)</a>
+        <a href="00_RECENZJA_I_ERRATA.md">Recenzja i errata (.md)</a>
+        <a href="03_ATLAS_DESTYNACJI_BOUTIQUE_GUIDE.md">Atlas destynacji (.md)</a>
+        <a href="02_PRZEWODNIK_ZEGLARSKI_RODZINNE_KARAIBY.md">Przewodnik narracyjny (.md)</a>
+        <a href="01_DEEP_RESEARCH_DOSSIER.md">Dossier nautyczne (.md)</a>
+      </div>
+      <p>Stan faktów: grudzień 2026. Weryfikacja: Noonsite, CSSN, BVI National Parks Trust, BoatyBall, Tobago Cays Marine Park, SMMA, UWI Seismic, strony operatorów czarterowych, linii lotniczych i obiektów. Godziny otwarcia, ceny i daty imprez na 2027 potwierdźcie przed rezerwacją. Miejsca oznaczone „sprawdź na miejscu” po huraganie Beryl wciąż się odbudowują.</p>
+      <p>Mapa: © Esri, GEBCO, NOAA, Garmin, OpenStreetMap. Zdjęcia: wizualizacje poglądowe.</p>
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
